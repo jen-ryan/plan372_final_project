@@ -1,3 +1,0 @@
-"0","#| include: false"
-"0","yearly_total <- total_by_hour %>%"
-"0","  summarize(count = sum(count))"

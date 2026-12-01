@@ -1,4 +1,5 @@
 "0","#| include: false"
+"0","# Reading in the GIS data for the interstate, transforming CRS, and cutting it down to only include I-70 mountain corridor"
 "0","interstate <- st_read(""data/Highways/Highways.shp"") %>%"
 "0","  st_transform(4326) %>%"
 "0","  filter(ROUTE == ""070A"") %>%"

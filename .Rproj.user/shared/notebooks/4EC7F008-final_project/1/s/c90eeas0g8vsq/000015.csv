@@ -1,7 +1,0 @@
-"0","#| echo: false"
-"0","ggplot(total_crash_rate_by_hour, aes(x = time, y = crashes_per_1000)) +"
-"0","  geom_col() +"
-"0","  ggtitle(""Figure 2: Average Crashes per 1000 Cars by Hour"") +"
-"0","  labs(x = ""Hour"","
-"0","       y = ""Average Crashes per 1000 Cars"") +"
-"0","  theme_minimal()"

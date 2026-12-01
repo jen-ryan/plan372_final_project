@@ -23,7 +23,7 @@ For those living in the Rocky Mountains, the danger of I-70 and the serious cons
 
 ## Literature Review
 
-Research on motor vehicle traffic and crashes is not a new phenomenon, after all, it is one of the leading causes of death in the US. Car manufacturers work to increase safety measures, engineers have developed improved infrastructure, and local governments adjust regulations and their enforcement. I-70 specifically has been the center of attention for various studies due to its unique conditions and infamy. Researchers have argued that normal crash prediction models are useful for highways with normal geometries and moderate weather, but I-70's mountainous terrain and adverse weather can exacerbate the effect of traffic turbulence (Ahmed et al., 2012). Using crash occurences with speed and real-time weather data, researchers found that the hazard ratio for very steep grades increased from 5.63 during the dry season to 9.71 during the snowy season, and that there was statistical significance in the variation of speed in the crash prediction model (Ahmed et al., 2012). Furthermore, in-depth studies have been conducted on the safety of trucks travelling on I-70, as it is a vital route for shipping. It has been found that the major critical adverse conditions for trucks are icy road surfaces, windy weather, and graded curves. Such results have been used to justify adaptive/variable truck speed limits based on conditions (Suren et al., 2011).
+Research on motor vehicle traffic and crashes is not a new phenomenon, after all, it is one of the leading causes of death in the US. Car manufacturers work to increase safety measures, engineers have developed improved infrastructure, and local governments adjust regulations and their enforcement. I-70 specifically has been the center of attention for various studies due to its unique conditions and infamy. Researchers have argued that normal crash prediction models are useful for highways with normal geometries and moderate weather, but I-70's mountainous terrain and adverse weather can exacerbate the effect of traffic turbulence (Ahmed et al., 2012). Using crash occurrences with speed and real-time weather data, researchers found that the hazard ratio for very steep grades increased from 5.63 during the dry season to 9.71 during the snowy season, and that there was statistical significance in the variation of speed in the crash prediction model (Ahmed et al., 2012). Furthermore, in-depth studies have been conducted on the safety of trucks travelling on I-70, as it is a vital route for shipping. It has been found that the major critical adverse conditions for trucks are icy road surfaces, windy weather, and graded curves. Such results have been used to justify adaptive/variable truck speed limits based on conditions (Suren et al., 2011).
 
 In addition, the impact traffic and closures, largely due to crashes, cannot be understated. A recently updated governmental report estimates that the total impact of congestion sums to over \$2 billion per year, mainly stemming from the decrease in tourism, value of time lost, and the loss of productivity and business efficiency (Denver Metro Chamber of Commerce, 2026). While the report does not investigate potential solutions for such issues, it highlights the need for improved performance.
 
@@ -62,10 +62,10 @@ crashes <- crashes %>%
 traffic_volume <- traffic_volume %>%
   mutate(date = ymd(COUNTDATE))
 
-# Converting dates, times, and adding up injuries
+# Converting dates, times, and renaming injuries
 crashes <- crashes %>%
   mutate(date = ymd(`Crash Date`),
-         injuries = `Number Injured` + `Injury 00` + `Injury 01` + `Injury 02` + `Injury 03` + `Injury 04`,
+         injuries = `Number Injured`,
          time = hour(hms(`Crash Time`)))
 ```
 
@@ -108,19 +108,19 @@ total_by_hour <- volume_totals %>%
 
 ## Data Set
 
-Two main data sets will drive the analysis: 2025 crash data from CDOT and 2025 annual traffic volume counts from the Online Transportation Information System. All crash data is collected from a responding officer who must fill out a crash form, which is then sent to the Department of Revenue, who cleans the data. Traffic counts are collected by traffic stations along I-70, which uses automated technology to tabulate vehicle information. Together, we have ample variables: traffic count per hour for each day of 2025, highway section and crash coordinates, date and time, where on the highway the crash occurred, how the crash occurred, number of injuries and deaths, conditions, and much more. This gives us a big opportunity to explore a wide range of factors that can affect crash rates, thus narrowing down main concerns for policy fixes.
+Two main data sets drove the analysis: 2025 crash data from CDOT and 2025 annual traffic volume counts from the Online Transportation Information System. All crash data is collected from a responding officer who must fill out a crash form, which is then sent to the Department of Revenue, who cleans the data. Traffic counts are collected by traffic stations along I-70, which uses automated technology to tabulate vehicle information. Together, we have ample variables: traffic count per hour for each day of 2025, highway section and crash coordinates, date and time, where on the highway the crash occurred, how the crash occurred, number of injuries and deaths, conditions, and much more. This gives us a big opportunity to explore a wide range of factors that can affect crash rates, thus narrowing down main concerns for policy fixes.
 
-Additionally, CDOT Highway GIS data will be used as a Shapefile in order to map I-70 with the crashes.
+Additionally, CDOT Highway GIS data was used as a Shapefile in order to map I-70 with the crashes.
 
 ### Concerns
 
-The two main concerns regarding the data sets is the data collection and the missing data. For the crash data, it only takes into consideration incidents that officers responded to, and it relies on how reliable each officer is at accurately reporting all variables. However, I do not think this will be too influential in the results, because if an incident isn’t responded to, it’s highly likely it is a small enough crash where minimal damage and harm transpired. As for traffic counts, we are limited by the location of the station. There are a number of traffic count stations along the interstate, but we cannot aggregate the data because it could double count cars. Therefore, I chose just one main station, which is located at the Eisenhower Tunnel (capturing miles 205 through 216). The clear concern is that a car could still travel on I-70 for a smaller section and exit without entering the mile range, meaning they would not be included in the count. Still, the station is in a fairly central location and will give us a general idea of how traffic compares at different hours and on different days.
+The two main concerns regarding the data sets are the data collection and the missing data. For the crash data, it only takes into consideration incidents that officers responded to, and it relies on how reliable each officer is at accurately reporting all variables. However, I do not think this will be too influential in the results, because if an incident isn’t responded to, it’s highly likely it is a small enough crash where minimal damage and harm transpired. As for traffic counts, we are limited by the location of the station. There are a number of traffic count stations along the interstate, but we cannot aggregate the data because it could double count cars. Therefore, I chose just one main station, which is located at the Eisenhower Tunnel (capturing miles 205 through 216). The clear concern is that a car could still travel on I-70 for a smaller section and exit without entering the mile range, meaning they would not be included in the count. Still, the station is in a fairly central location and will give us a general idea of how traffic compares at different hours and on different days.
 
 Lastly, there are a total of 19 missing count dates for 2025:
 
 -   February 12th through 24th, March 9th, June 4th, September 30th through October 2nd, and October 12th
 
-As a result, 78 reported crashes will have to be removed from the data set because we cannot calculate crash rate with traffic count.
+As a result, 78 reported crashes were removed from the data set because we cannot calculate crash rate with traffic count.
 
 ### Data Description
 
@@ -196,9 +196,9 @@ As expected, the traffic volume is highest during the middle of the day and lowe
 
 ## Analysis
 
-While these statistics are interesting, they do not show the whole picture. Namely, one date or time may seem to have more crashes than another, but that date or time could also have more volume overall. Therefore, we first want to explore the relationship between traffic count and the number of crashes to see if it explains the variation in crash patterns.
+While these statistics are interesting, they do not show the whole picture. Namely, one date or time may seem to have more crashes than another, but that date or time could also have more volume overall. Therefore, we first explored the relationship between traffic count and the number of crashes to see if it explains the variation in crash patterns.
 
-First, we want to know the number of crashes that occurred on a given day at a given time (we will be splitting into hour segments). Grouping the crash data set and counting the number of observations for each date and hour, we can then combine the traffic counts for each date and hour with the number of crashes for each date and hour. To test the relationship between traffic count and crashes, we can perform a simple regression:
+First, we want to know the number of crashes that occurred on a given day at a given time (we split into hour segments). Grouping the crash data set and counting the number of observations for each date and hour, we then combined the traffic counts for each date and hour with the number of crashes for each date and hour. To test the relationship between traffic count and crashes, we can perform a simple regression:
 
 |               | Estimate   | Significant? (p \< 0.05) |
 |---------------|------------|--------------------------|
@@ -209,7 +209,7 @@ This shows that both the intercept and the coefficient of our independent variab
 
 ### Time of Day
 
-The first factor we will look at is time of day. From the previous regression analysis, we had already combined traffic counts and the number of crashes for each date at each hour (0-23). However, we do not want the variation in traffic volume to impact the number of crashes at each hour, as we already explored the relationship between volume and crashes. We know there are more cars on the road during the day, so we will standardize our comparisons by looking at crash rate, which will be defined as the number of crashes divided by the traffic count.
+The first factor we examined is time of day. From the previous regression analysis, we had already combined traffic counts and the number of crashes for each date at each hour (0-23). However, we do not want the variation in traffic volume to impact the number of crashes at each hour, as we already explored the relationship between volume and crashes. We know there are more cars on the road during the day, so we will standardize our comparisons by looking at crash rate, which will be defined as the number of crashes divided by the traffic count.
 
 ```{r}
 #| include: false
@@ -305,9 +305,9 @@ ggplot() +
   theme_minimal()
 ```
 
-I-70's Mountain Corridor spans a range of terrain (Figure 3) that includes varying grades (steepness), twists and turns, and off and on-ramps. We want to determine if there are locations that see more crashes, so we can explore potential reasons and thus solutions.
+I-70's Mountain Corridor spans a range of terrain (Figure 3) that includes varying grades (steepness), twists and turns, and off and on-ramps. We wanted to determine if there are locations that see more crashes, so we can explore potential reasons and thus solutions.
 
-Using the coordinates of the crash, we can section each crash into the segment of I-70 it falls within. Then, we can count up the number of crashes within each segment.
+Using the coordinates of the crash, we assigned each crash into the segment of I-70 it falls within. We then counted the number of crashes within each segment.
 
 ```{r}
 #| include: false
@@ -360,7 +360,7 @@ ggplot() +
   )
 ```
 
-Figure 4 highlights the segments that are most worrisome, as the darker the color of the segment, the more crashes that occurred there. Still, the map can be hard to read and pinpoint where we should focus, as there are a lot of segments and a lot of crashes overall. Therefore, we are going to specifically look at the ten segments with the highest number of crashes (Table 6 and Figure 5). To note: the start and end of segments are based on the interstate's mileage.
+Figure 4 highlights the segments that are most worrisome, as the darker the color of the segment, the more crashes that occurred there. Still, the map can be hard to read and pinpoint where we should focus, as there are a lot of segments and a lot of crashes overall. Therefore, we specifically looked at the ten segments with the highest number of crashes (Table 6 and Figure 5). To note: the start and end of segments are based on the interstate's mileage.
 
 ```{r}
 #| echo: false
@@ -370,7 +370,7 @@ top_crash_by_sections <- crash_map %>%
   st_drop_geometry() %>%
   select(crash_count, OBJECTID, REFPT, ENDREFPT)
 
-knitr::kable(top_crash_by_sections[1:10, ], caption = "Top 10 Segments by Number of Crashes", col.names = c("Crashes", "ID", "Segment Start", "Segment End"))
+knitr::kable(top_crash_by_sections[1:10, 1:2], caption = "Top 10 Segments by Number of Crashes", col.names = c("Crashes", "Segment ID"))
 ```
 
 ```{r}
@@ -379,7 +379,7 @@ knitr::kable(top_crash_by_sections[1:10, ], caption = "Top 10 Segments by Number
 #| warning: false
 # Filtering down crashes to only include the ones in the top 10 segments
 top_crash_segments <- crashes_segments %>%
-  filter(segment_id %in% c(12559, 11238, 9367, 9247, 10551, 11914, 11557, 12078, 13013, 1429))
+  filter(segment_id %in% c(12559, 11238, 9367, 9247, 10551, 11914, 11557, 12078, 13013, 14219))
 
 ggplot() +
   annotation_map_tile(zoomin = -1) + # Adding basemap
@@ -398,7 +398,7 @@ ggplot() +
   theme_minimal()
 ```
 
-Overall, there are 68 crashes that happened in the top ten segments. Using these crashes, we can evaluate factors of the locations to see if there may be common issues. The three factors we will utilize is the grade of the road (downhill, uphill, level), the curvature (straight, left, right), and the type of location (non-intersection, roundabout, ramp, etc).
+Overall, there are 74 crashes that happened in the top ten segments. Using these crashes, we evaluated factors of the locations to see if there may be common issues. The three factors utilized were the grade of the road (downhill, uphill, level), the curvature (straight, left, right), and the type of location (non-intersection, roundabout, ramp, etc).
 
 ```{r}
 #| include: false
@@ -444,7 +444,7 @@ Counting up the number of crashes for each type of grouping, there are some expe
 
 ### Conditions
 
-Unfortunately, we do not have the continuous weather data to calculate the crash rates based on conditions. We only have the weather for the crashes when they occurred, so we would not have weather for the dates and times when crashes did not occur. Weather and road conditions can also vary throughout the day, so we cannot generalize the conditions for the entire day. For example, on January 2nd, it was snowing for most of the day, but then cleared up by night. Due to these limitations, we can only look at the number of crashes that happened with a given condition. Additionally, we can see if crashes were more severe by calculating the average number of injuries per vehicle for each condition.
+Unfortunately, we do not have the continuous weather data to calculate the crash rates based on conditions. We only have the weather for the crashes when they occurred, so we would not have weather for the dates and times when crashes did not occur. Weather and road conditions can also vary throughout the day, so we cannot generalize the conditions for the entire day. For example, on January 2nd, it was snowing for most of the day, but then cleared up by night. Due to these limitations, we can only look at the number of crashes that happened with a given condition. Additionally, we examined if crashes were more severe by calculating the average number of injuries per vehicle for each condition.
 
 ```{r}
 #| include: false
@@ -488,9 +488,9 @@ knitr::kable(crashes_by_weather, caption = "Number of Crashes by Weather", digit
 knitr::kable(crashes_by_road_condition, caption = "Number of Crashes by Road Condition", digits = 2, col.names = c("Road Condition", "Crashes", "Average Injuries Per Vehicle"))
 ```
 
-Tables 10 and 11 paint an interesting picture. By far, most crashes happened with clear weather and dry roads, which is not what we'd expect. Snow and icy roads were the conditions of the next highest number of crashes. Additionally, we can see that the average injuries per vehicle of each condition varies. For example, you'd expect foggy weather to have caused more severe crashes, but the injuries per vehicle is actually less than that of clear weather.
+Tables 10 and 11 paint an interesting picture. By far, most crashes happened with clear weather and dry roads, which is not what we'd expect. Snow and icy roads were the conditions of the next highest number of crashes. Additionally, we can see that the average injuries per vehicle of each condition varies. For example, you'd expect snowy weather to have caused more severe crashes, but the injuries per vehicle is actually less than that of clear weather.
 
-If we regress average injuries per vehicle on weather or road conditions (as categorical variables), we further see that there is an unclear relationship between the two. With weather condition as the independent variable, we receive an R-squared value of 0.003264, and with road condition as the independent variable, we receive an R-squared value of 0.009848. Both of these factors explain less than 1% of the variance in average injuries per vehicle, showing that there are a number of other factors that can impact severity.
+If we regress average injuries per vehicle on weather or road conditions (as categorical variables), we further see that there is an unclear relationship between the two. With weather condition as the independent variable, we obtained an R-squared value of 0.0092, and with road condition as the independent variable, we obtained an R-squared value of 0.0076. Both of these factors explain less than 1% of the variance in average injuries per vehicle, showing that there are a number of other factors that can impact severity.
 
 ## Results and Policies
 
@@ -498,7 +498,7 @@ We found that although there is a statistically significant relationship between
 
 ### Time of Day
 
-Average crash rates were found to be higher between 7pm to 7am than during the day (8am to 6pm). Even though there is less traffic volume, there are more crashes. We were not able to look at the exact reasoning behind it, but the implications can provide us with key insight: darker lighting may affect driving, drivers may be more fatigued, and there may be fewer law enforcement officers on the road.
+Average crash rates were found to be higher between 7pm to 7am than during the day (8am to 6pm). Despite lower traffic volume, crashes occur at a higher rate relative to the number of vehicles on the road. We were not able to look at the exact reasoning behind it, but the implications can provide us with key insight: darker lighting may affect driving, drivers may be more fatigued, and there may be fewer law enforcement officers on the road.
 
 ***Policy Recommendations:***
 
@@ -508,7 +508,7 @@ Average crash rates were found to be higher between 7pm to 7am than during the d
 
 ### Location
 
-The analysis pinpointed ten key locations where more crashes occurred. Nearly 50% of these crashes were on a downhill grade, and exactly 50% happened at a curve (left and right). Though most happened at non-intersections, about 45% happened at either a roundabout or ramp.
+The analysis pinpointed ten key locations where more crashes occurred. About 46% of these crashes were on a downhill grade and about 46% happened at a curve (left and right). Though most happened at non-intersections, about 42% happened at either a roundabout or ramp.
 
 ***Policy Recommendations:***
 
@@ -532,7 +532,7 @@ We found that there is not a clear relationship between the severity of a crash,
 
 It is important to note that there are limitations in the results. First of all, the data concerns previously discussed decrease our confidence in the results. The missing traffic counts required us to remove 78 crashes from the analysis, and furthermore, the crash data itself is reported by officers. Some information may be less reliable and some areas could be up to their own judgement. For example, an officer may report road condition as icy, but others could say it was snowy. In addition, we did not have ample data to analyze the impact of conditions on crashes while controlling for volume, so there are some doubts surrounding those results. Lastly, there are so many factors that go into why a crash may have occurred, so confounding variables are a risk. We cannot attribute a clear causal effect, but we can still get an overall idea of such associations.
 
-## Resources
+## References
 
 *GitHub Repository*: <https://github.com/jen-ryan/plan372_final_project>
 
