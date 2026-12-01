@@ -1,0 +1,6 @@
+"0","top_crash_by_sections <- crash_map %>%"
+"0","  arrange(desc(crash_count)) %>%"
+"0","  st_drop_geometry() %>%"
+"0","  select(crash_count, OBJECTID, REFPT, ENDREFPT)"
+"0",""
+"0","knitr::kable(top_crash_by_sections[1:10, ], caption = ""Top 10 Segments by Number of Crashes"", col.names = c(""Crashes"", ""ID"", ""Segment Start"", ""Segment End""))"

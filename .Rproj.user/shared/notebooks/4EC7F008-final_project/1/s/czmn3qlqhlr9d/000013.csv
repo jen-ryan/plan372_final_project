@@ -1,0 +1,8 @@
+"0","#| echo: false"
+"0","total_by_date <- volume_totals %>%"
+"0","    rowwise() %>%"
+"0","    summarize(date = date,"
+"0","              count = sum(c_across(starts_with(""HOUR"")), na.rm = T)) %>%"
+"0","  arrange(desc(count))"
+"0",""
+"0","knitr::kable(total_by_date[1:5, ], caption = ""Top 5 Dates by Daily Volume"")"

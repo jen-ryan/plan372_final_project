@@ -1,0 +1,2 @@
+"0","#| echo: false"
+"0","knitr::kable(crashes_by_road_condition, caption = ""Number of Crashes by Road Condition"", digits = 2, col.names = c(""Road Condition"", ""crashes"", ""Average Injuries Per Vehicle""))"

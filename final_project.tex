@@ -1,0 +1,788 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Final Project - Crash Analysis},
+  pdfauthor={Jenna Ryan},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Final Project - Crash Analysis}
+\author{Jenna Ryan}
+\date{2026-12-02}
+\begin{document}
+\maketitle
+
+
+\section{Evaluating Crash Patterns on the I-70 Mountain
+Corridor}\label{evaluating-crash-patterns-on-the-i-70-mountain-corridor}
+
+The I-70 Mountain Corridor is infamous to Colorado residents and
+travellers alike. The stretch from Denver's front range into the Rocky
+Mountains serves commuters, truckers, tourists, and more. However, the
+volume of traffic combined with highway challenges that include vast
+elevation changes, varying weather, and rockfall, has proved to be an
+ongoing battle within Colorado's Department of Transportation (CDOT),
+which has a staggering budget of over \$1 billion per year. It
+continuously faces repair and new construction projects to improve the
+vital interstate, yet the same problem persists: crashes.
+
+For those living in the Rocky Mountains, the danger of I-70 and the
+serious consequences of constant traffic incidents is well known. CDOT
+already invests substantial resources and has tried a variety of methods
+to mitigate incidents; snow tires or chains are required for all
+vehicles in winter months, safety metering is implemented at the
+Eisenhower Tunnel, and state patrol is constantly policing speed and
+hazardous driving, to name some examples. Despite these attempts, one
+can't help but wonder what more can be done---how do crash patterns vary
+by location, time of day, and conditions on the I-70 Mountain Corridor,
+and what do these patterns suggest about how CDOT should prioritize
+potential safety policies?
+
+\subsection{Literature Review}\label{literature-review}
+
+Research on motor vehicle traffic and crashes is not a new phenomenon,
+after all, it is one of the leading causes of death in the US. Car
+manufacturers work to increase safety measures, engineers have developed
+improved infrastructure, and local governments adjust regulations and
+their enforcement. I-70 specifically has been the center of attention
+for various studies due to its unique conditions and infamy. Researchers
+have argued that normal crash prediction models are useful for highways
+with normal geometries and moderate weather, but I-70's mountainous
+terrain and adverse weather can exacerbate the effect of traffic
+turbulence (Ahmed et al., 2012). Using crash occurences with speed and
+real-time weather data, researchers found that the hazard ratio for very
+steep grades increased from 5.63 during the dry season to 9.71 during
+the snowy season, and that there was statistical significance in the
+variation of speed in the crash prediction model (Ahmed et al., 2012).
+Furthermore, in-depth studies have been conducted on the safety of
+trucks travelling on I-70, as it is a vital route for shipping. It has
+been found that the major critical adverse conditions for trucks are icy
+road surfaces, windy weather, and graded curves. Such results have been
+used to justify adaptive/variable truck speed limits based on conditions
+(Suren et al., 2011).
+
+In addition, the impact traffic and closures, largely due to crashes,
+cannot be understated. A recently updated governmental report estimates
+that the total impact of congestion sums to over \$2 billion per year,
+mainly stemming from the decrease in tourism, value of time lost, and
+the loss of productivity and business efficiency (Denver Metro Chamber
+of Commerce, 2026). While the report does not investigate potential
+solutions for such issues, it highlights the need for improved
+performance.
+
+In all, although there is existing literature surrounding the topic, the
+issue is large enough and complex enough to warrant further
+investigation. In particular, there seems to be a gap in research that
+focuses on location and time of day, which we can take advantage of.
+
+\subsection{Data Set}\label{data-set}
+
+Two main data sets will drive the analysis: 2025 crash data from CDOT
+and 2025 annual traffic volume counts from the Online Transportation
+Information System. All crash data is collected from a responding
+officer who must fill out a crash form, which is then sent to the
+Department of Revenue, who cleans the data. Traffic counts are collected
+by traffic stations along I-70, which uses automated technology to
+tabulate vehicle information. Together, we have ample variables: traffic
+count per hour for each day of 2025, highway section and crash
+coordinates, date and time, where on the highway the crash occurred, how
+the crash occurred, number of injuries and deaths, conditions, and much
+more. This gives us a big opportunity to explore a wide range of factors
+that can affect crash rates, thus narrowing down main concerns for
+policy fixes.
+
+Additionally, CDOT Highway GIS data will be used as a Shapefile in order
+to map I-70 with the crashes.
+
+\subsubsection{Concerns}\label{concerns}
+
+The two main concerns regarding the data sets is the data collection and
+the missing data. For the crash data, it only takes into consideration
+incidents that officers responded to, and it relies on how reliable each
+officer is at accurately reporting all variables. However, I do not
+think this will be too influential in the results, because if an
+incident isn't responded to, it's highly likely it is a small enough
+crash where minimal damage and harm transpired. As for traffic counts,
+we are limited by the location of the station. There are a number of
+traffic count stations along the interstate, but we cannot aggregate the
+data because it could double count cars. Therefore, I chose just one
+main station, which is located at the Eisenhower Tunnel (capturing miles
+205 through 216). The clear concern is that a car could still travel on
+I-70 for a smaller section and exit without entering the mile range,
+meaning they would not be included in the count. Still, the station is
+in a fairly central location and will give us a general idea of how
+traffic compares at different hours and on different days.
+
+Lastly, there are a total of 19 missing count dates for 2025:
+
+\begin{itemize}
+\tightlist
+\item
+  February 12th through 24th, March 9th, June 4th, September 30th
+  through October 2nd, and October 12th
+\end{itemize}
+
+As a result, 78 reported crashes will have to be removed from the data
+set because we cannot calculate crash rate with traffic count.
+
+\subsubsection{Data Description}\label{data-description}
+
+After filtering crashes to those occurring on I-70A between miles 160
+and 260 (which is from the town of Edwards in the mountains to the end
+of the mountain corridor near Denver) and removing the 78 missing
+crashes, we are left with 961 crash observations.
+
+Within these 961 crashes, we see the following statistics:
+
+\begin{longtable}[]{@{}rrr@{}}
+\caption{Deaths, Injuries, and Number of Vehicles
+Involved}\tabularnewline
+\toprule\noalign{}
+deaths & injuries & vehicles \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+deaths & injuries & vehicles \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & 2726 & 1577 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Top 5 Dates by Number of Crashes}\tabularnewline
+\toprule\noalign{}
+date & crashes \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+date & crashes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2025-04-18 & 15 \\
+2025-04-04 & 12 \\
+2025-12-03 & 12 \\
+2025-03-14 & 11 \\
+2025-04-01 & 11 \\
+\end{longtable}
+
+\pandocbounded{\includegraphics[keepaspectratio]{final_project_files/figure-pdf/unnamed-chunk-9-1.pdf}}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Top 5 Dates by Daily Volume}\tabularnewline
+\toprule\noalign{}
+date & count \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+date & count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2025-01-03 & 52735 \\
+2025-08-03 & 51988 \\
+2025-03-21 & 51569 \\
+2025-07-27 & 51103 \\
+2025-03-23 & 51003 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Bottom 5 Dates by Daily Volume}\tabularnewline
+\toprule\noalign{}
+date & count \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+date & count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2025-12-03 & 14399 \\
+2025-05-06 & 18297 \\
+2025-12-06 & 18397 \\
+2025-03-04 & 19114 \\
+2025-04-01 & 19219 \\
+\end{longtable}
+
+As expected, the traffic volume is highest during the middle of the day
+and lowest early morning and night time (Figure 1). Additionally, within
+the 12,029,385 yearly cars, we can see that the date with the highest
+volume was January 3rd (Table 3) and the date with the lowest volume was
+December 3rd (Table 4).
+
+\subsection{Analysis}\label{analysis}
+
+While these statistics are interesting, they do not show the whole
+picture. Namely, one date or time may seem to have more crashes than
+another, but that date or time could also have more volume overall.
+Therefore, we first want to explore the relationship between traffic
+count and the number of crashes to see if it explains the variation in
+crash patterns.
+
+First, we want to know the number of crashes that occurred on a given
+day at a given time (we will be splitting into hour segments). Grouping
+the crash data set and counting the number of observations for each date
+and hour, we can then combine the traffic counts for each date and hour
+with the number of crashes for each date and hour. To test the
+relationship between traffic count and crashes, we can perform a simple
+regression:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& Estimate & Significant? (p \textless{} 0.05) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Intercept & 0.05743 & Yes \\
+Traffic Count & 0.00003999 & Yes \\
+\end{longtable}
+
+This shows that both the intercept and the coefficient of our
+independent variable (traffic count) are statistically significant, and
+we could estimate that an increase in traffic count by 100,000 is
+associated with an increase in the number of crashes by almost 4.
+However, what really stands out is that the R-squared value of the
+regression is only 0.01502. This means that only 1.5\% of the variation
+in the number of crashes is explained by the traffic volume, suggesting
+that there are other factors explaining the variation. Hence, there is
+good reason to explore the impact of time of day, location, and
+conditions on crash patterns.
+
+\subsubsection{Time of Day}\label{time-of-day}
+
+The first factor we will look at is time of day. From the previous
+regression analysis, we had already combined traffic counts and the
+number of crashes for each date at each hour (0-23). However, we do not
+want the variation in traffic volume to impact the number of crashes at
+each hour, as we already explored the relationship between volume and
+crashes. We know there are more cars on the road during the day, so we
+will standardize our comparisons by looking at crash rate, which will be
+defined as the number of crashes divided by the traffic count.
+
+\pandocbounded{\includegraphics[keepaspectratio]{final_project_files/figure-pdf/unnamed-chunk-15-1.pdf}}
+
+If we average the crash rates by hour of the day throughout the entire
+year, we can get an idea of the times we expect to see more crashes.
+Figure 2, which multiplies this average crash rate by 1,000, reveals
+that despite the lower traffic counts, there are more crashes on average
+that occur during the early hours and late night.
+
+\subsubsection{Location}\label{location}
+
+\pandocbounded{\includegraphics[keepaspectratio]{final_project_files/figure-pdf/unnamed-chunk-18-1.pdf}}
+
+I-70's Mountain Corridor spans a range of terrain (Figure 3) that
+includes varying grades (steepness), twists and turns, and off and
+on-ramps. We want to determine if there are locations that see more
+crashes, so we can explore potential reasons and thus solutions.
+
+Using the coordinates of the crash, we can section each crash into the
+segment of I-70 it falls within. Then, we can count up the number of
+crashes within each segment.
+
+\pandocbounded{\includegraphics[keepaspectratio]{final_project_files/figure-pdf/unnamed-chunk-20-1.pdf}}
+
+Figure 4 highlights the segments that are most worrisome, as the darker
+the color of the segment, the more crashes that occurred there. Still,
+the map can be hard to read and pinpoint where we should focus, as there
+are a lot of segments and a lot of crashes overall. Therefore, we are
+going to specifically look at the ten segments with the highest number
+of crashes (Table 6 and Figure 5). To note: the start and end of
+segments are based on the interstate's mileage.
+
+\begin{longtable}[]{@{}rrrr@{}}
+\caption{Top 10 Segments by Number of Crashes}\tabularnewline
+\toprule\noalign{}
+Crashes & ID & Segment Start & Segment End \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Crashes & ID & Segment Start & Segment End \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12 & 12559 & 176.057 & 176.084 \\
+9 & 11238 & 176.000 & 176.057 \\
+8 & 9367 & 258.722 & 258.837 \\
+7 & 9247 & 244.457 & 244.564 \\
+7 & 10551 & 245.000 & 245.270 \\
+7 & 11914 & 184.419 & 184.844 \\
+6 & 11557 & 173.319 & 173.403 \\
+6 & 12078 & 256.914 & 257.000 \\
+6 & 13013 & 166.644 & 166.831 \\
+6 & 14219 & 205.768 & 206.000 \\
+\end{longtable}
+
+\pandocbounded{\includegraphics[keepaspectratio]{final_project_files/figure-pdf/unnamed-chunk-22-1.pdf}}
+
+Overall, there are 68 crashes that happened in the top ten segments.
+Using these crashes, we can evaluate factors of the locations to see if
+there may be common issues. The three factors we will utilize is the
+grade of the road (downhill, uphill, level), the curvature (straight,
+left, right), and the type of location (non-intersection, roundabout,
+ramp, etc).
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Road Grades}\tabularnewline
+\toprule\noalign{}
+Road Contour Grade & crashes \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Road Contour Grade & crashes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Downhill & 32 \\
+Level & 28 \\
+Uphill & 6 \\
+Undocumented & 2 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Road Contour Curves}\tabularnewline
+\toprule\noalign{}
+Road Contour Curves & crashes \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Road Contour Curves & crashes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Straight & 33 \\
+Curve Left & 17 \\
+Curve Right & 17 \\
+Undocumented & 1 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Road Type}\tabularnewline
+\toprule\noalign{}
+Road Description & crashes \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Road Description & crashes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Non-Intersection & 28 \\
+Roundabout & 20 \\
+Ramp & 11 \\
+At Intersection & 4 \\
+Ramp-related & 3 \\
+Driveway Access Related & 1 \\
+Intersection Related & 1 \\
+\end{longtable}
+
+Counting up the number of crashes for each type of grouping, there are
+some expected and some surprising results. Firstly, most of the crashes
+happened on a downhill, which we would anticipate, closely followed by
+level ground (Table 7). Interestingly, about the same amount of crashes
+happened on straights as the amount of crashes on curved sections (Table
+8). Lastly, we can see the main concerns are non-intersections,
+roundabouts, and ramps (Table 9).
+
+\subsubsection{Conditions}\label{conditions}
+
+Unfortunately, we do not have the continuous weather data to calculate
+the crash rates based on conditions. We only have the weather for the
+crashes when they occurred, so we would not have weather for the dates
+and times when crashes did not occur. Weather and road conditions can
+also vary throughout the day, so we cannot generalize the conditions for
+the entire day. For example, on January 2nd, it was snowing for most of
+the day, but then cleared up by night. Due to these limitations, we can
+only look at the number of crashes that happened with a given condition.
+Additionally, we can see if crashes were more severe by calculating the
+average number of injuries per vehicle for each condition.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4789}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1127}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4085}}@{}}
+\caption{Number of Crashes by Weather}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Weather
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Crashes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Average Injuries Per Vehicle
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Weather
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Crashes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Average Injuries Per Vehicle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Clear & 595 & 1.73 \\
+Snow & 146 & 1.79 \\
+Cloudy & 118 & 1.80 \\
+Rain & 53 & 1.89 \\
+Blowing Snow & 29 & 1.72 \\
+Wind & 9 & 2.00 \\
+Undocumented & 7 & 1.31 \\
+Freezing Rain or Freezing Drizzle & 2 & 1.50 \\
+Fog & 1 & 1.00 \\
+Sleet or Hail & 1 & 1.00 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4932}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1096}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3973}}@{}}
+\caption{Number of Crashes by Road Condition}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Road Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Crashes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Average Injuries Per Vehicle
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Road Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Crashes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Average Injuries Per Vehicle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Dry & 595 & 1.69 \\
+Icy & 146 & 1.88 \\
+Wet & 111 & 1.86 \\
+Snowy & 78 & 1.84 \\
+Slushy & 11 & 1.59 \\
+Snowy W/Visible Icy Road Treatment & 6 & 1.83 \\
+Slushy W/Visible Icy Road Treatment & 5 & 2.00 \\
+Icy W/Visible Icy Road Treatment & 4 & 1.00 \\
+Undocumented & 3 & 1.83 \\
+Dry W/Visible Icy Road Treatment & 1 & 2.00 \\
+Wet W/Visible Icy Road Treatment & 1 & 3.00 \\
+\end{longtable}
+
+Tables 10 and 11 paint an interesting picture. By far, most crashes
+happened with clear weather and dry roads, which is not what we'd
+expect. Snow and icy roads were the conditions of the next highest
+number of crashes. Additionally, we can see that the average injuries
+per vehicle of each condition varies. For example, you'd expect foggy
+weather to have caused more severe crashes, but the injuries per vehicle
+is actually less than that of clear weather.
+
+If we regress average injuries per vehicle on weather or road conditions
+(as categorical variables), we further see that there is an unclear
+relationship between the two. With weather condition as the independent
+variable, we receive an R-squared value of 0.003264, and with road
+condition as the independent variable, we receive an R-squared value of
+0.009848. Both of these factors explain less than 1\% of the variance in
+average injuries per vehicle, showing that there are a number of other
+factors that can impact severity.
+
+\subsection{Results and Policies}\label{results-and-policies}
+
+We found that although there is a statistically significant relationship
+between traffic volume and crashes, volume itself does not explain much
+of the variation in crashes. Therefore, looking at other contributing
+factors could provide useful results that inform recommendations that
+may decrease the number of crashes:
+
+\subsubsection{Time of Day}\label{time-of-day-1}
+
+Average crash rates were found to be higher between 7pm to 7am than
+during the day (8am to 6pm). Even though there is less traffic volume,
+there are more crashes. We were not able to look at the exact reasoning
+behind it, but the implications can provide us with key insight: darker
+lighting may affect driving, drivers may be more fatigued, and there may
+be fewer law enforcement officers on the road.
+
+\textbf{\emph{Policy Recommendations:}}
+
+\begin{itemize}
+\item
+  Evaluate current lighting infrastructure, prioritizing segments where
+  lighting does not exist and areas with especially poor illumination.
+  Make upgrades where needed for brighter, energy-efficient lighting.
+\item
+  Adjust law enforcement and safety patrol scheduling to increase
+  presence during hours with higher crash rates, specifically paying
+  attention for drivers who are driving outside the lines or showing
+  other signs of tiredness, impairment, or reckless driving.
+\end{itemize}
+
+\subsubsection{Location}\label{location-1}
+
+The analysis pinpointed ten key locations where more crashes occurred.
+Nearly 50\% of these crashes were on a downhill grade, and exactly 50\%
+happened at a curve (left and right). Though most happened at
+non-intersections, about 45\% happened at either a roundabout or ramp.
+
+\textbf{\emph{Policy Recommendations:}}
+
+\begin{itemize}
+\item
+  Conduct further research at these ten specific locations to better
+  understand the root causes
+\item
+  Improve speed-management at these downhill stretches. This could
+  include additional warning signs, increased law enforcement presence,
+  and improved pavement friction (High Friction Surface Treatments).
+\item
+  Add warnings and additional markings, like reflective pavement
+  markings, to make curves more visible, especially at night. If further
+  research deems it necessary, construction could be done to improve
+  road banking and adjust the curvature.
+\end{itemize}
+
+\subsubsection{Conditions}\label{conditions-1}
+
+We found that there is not a clear relationship between the severity of
+a crash, based on average injuries per vehicle, and the conditions of
+the crash. Additionally, most crashes occurred with clear weather and
+dry roads by far. However, this could be due to limitations in the data.
+We do not have full weather data or information on when highway closures
+occurred. Therefore, the fact that most crashes happened with clear
+weather and dry roads could also imply current weather and road
+solutions are working or that there were fewer people driving in poor
+conditions, hence fewer crashes.
+
+\textbf{\emph{Policy Recommendations:}}
+
+\begin{itemize}
+\item
+  Additional research and monitoring with greater weather data would be
+  necessary to fully clarify these results.
+\item
+  Evaluate existing weather response, including snow removal, road
+  treatments, traction requirements, and highway closures. Based on the
+  questionable results, safety measures should be maintained as further
+  study is conducted.
+\end{itemize}
+
+\subsubsection{Limitations}\label{limitations}
+
+It is important to note that there are limitations in the results. First
+of all, the data concerns previously discussed decrease our confidence
+in the results. The missing traffic counts required us to remove 78
+crashes from the analysis, and furthermore, the crash data itself is
+reported by officers. Some information may be less reliable and some
+areas could be up to their own judgement. For example, an officer may
+report road condition as icy, but others could say it was snowy. In
+addition, we did not have ample data to analyze the impact of conditions
+on crashes while controlling for volume, so there are some doubts
+surrounding those results. Lastly, there are so many factors that go
+into why a crash may have occurred, so confounding variables are a risk.
+We cannot attribute a clear causal effect, but we can still get an
+overall idea of such associations.
+
+\subsection{Resources}\label{resources}
+
+\emph{GitHub Repository}:
+\url{https://github.com/jen-ryan/plan372_final_project}
+
+\emph{Data}: CDOT
+(\url{https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data})
+and OTIS (\url{https://dtdapps.codot.gov/otis/TrafficData})
+
+Ahmed, M. M., Abdel-Aty, M., \& Yu, R. (2012). Assessment of interaction
+of crash occurrence, mountainous freeway geometry, real-time weather,
+and Traffic Data. \emph{Transportation Research Record: Journal of the
+Transportation Research Board}, \emph{2280(1)}, 51--59.
+\url{https://doi.org/10.3141/2280-06}~
+
+Suren, C., Feng, C., \& Jun, W. (2011). Multi-scale traffic safety and
+operational performance study of large trucks on mountainous interstate
+highway. \emph{Accident Analysis \& Prevention, 43(1)}, 429--438.
+\url{https://doi.org/10.1016/j.aap.2010.09.013}~
+
+Denver Metro Chamber of Commerce. (2026). Impact of I-70 congestion on
+Colorado: Denver to grand junction {[}Traffic impact report{]}.
+\url{https://www.nwccog.org/wp-content/uploads/2025/09/I-70-Impact-Report-20268728.pdf}
+
+
+
+
+\end{document}

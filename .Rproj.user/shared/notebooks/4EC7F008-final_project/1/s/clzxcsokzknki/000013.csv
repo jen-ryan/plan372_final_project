@@ -1,0 +1,7 @@
+"0","#| echo: false"
+"0","ggplot(total_by_hour, aes(x = hour, y = count)) +"
+"0","  geom_col() +"
+"0","  ggtitle(""Figure 1: Traffic Count per Hour (Aggregate)"") +"
+"0","  labs(x = ""Hour"","
+"0","       y = ""Traffic Count"") +"
+"0","  theme_minimal()"

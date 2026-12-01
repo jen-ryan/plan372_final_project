@@ -1,0 +1,7 @@
+"0","#| include: false"
+"0","# Reading in datasets"
+"0","traffic_volume <- read.csv(""data/AnnualTrafficVolume.csv"")"
+"0","crashes <- read_excel("
+"0","  ""data/CDOTRM_CD_Crash_Listing_-_2025.xlsx"","
+"0","  sheet = ""Sheet1"")"
+"0","View(traffic_volume)"

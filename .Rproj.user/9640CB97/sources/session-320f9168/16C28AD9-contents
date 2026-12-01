@@ -1,0 +1,185 @@
+---
+title: "Homework 6 - Text Management"
+author: "Jenna Ryan"
+date: "2026-11-16"
+format: 
+   pdf:
+      keep-tex: true
+      include-in-header: 
+        text: |
+         \usepackage{fvextra}
+         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+         \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
+editor: visual
+---
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+library(tidyverse)
+library(stringr)
+library(ggplot2)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+trees <- read.csv("data/TS3_Raw_tree_data.csv")
+```
+
+# US Trees
+
+The United States is vast and ecologically diverse. Each state is unique it its own way, and so are trees. Not every tree will be useful for every application, so it is important to understand how they differ. For example, trees are commonly lined up down streets for a variety of reasons, but they largely serve the purpose of creating natural shade.
+
+Before analyzing these tree types, we first need to understand our data, specifically sample sizes based on state:
+
+```{r}
+#| include: false
+trees_states <- trees %>%
+  mutate(
+    State = str_extract(City, "[A-Z]{2}$"), # [A-Z] is for upper case letters, {2} is for two only two letters, and $ is to match the end
+    City = str_extract(City, "^[^,]+") #^ is to match the start, [^,] is for matching any character that is not a comma, and + is for one or more characters
+  )
+```
+
+```{r}
+#| include: false
+state_records <- trees_states %>%
+  group_by(State) %>% 
+  summarize(Records = n()) # Counting up observations by state
+```
+
+```{r}
+#| echo: false
+knitr::kable(state_records, caption = "Number of Records by State")
+```
+
+```{r}
+#| echo: false
+ggplot(state_records, aes(x = State, y = Records)) +
+  geom_col()
+```
+
+Within the 13 states represented, California is the clear outlier, boasting over 4,000 records. On the other hand, the rest of the states are quite similar, ranging within 750-1,000 records.
+
+## A Closer Look
+
+Due to these differences across the country, we are only going to zoom in on two relevant states, North Carolina and South Carolina. When we only look at these two states, we are left with two cities where the data has been collected from: Charlotte (NC) and Charleston (SC)
+
+```{r}
+#| include: false
+carolina_trees <- trees_states %>%
+  filter(State == "NC" | State == "SC") # Filtering to only include NC and SC
+
+unique(carolina_trees$City) # Finding unique cities
+
+carolina_trees_records <- carolina_trees %>%
+  group_by(City) %>%
+  summarize(Records = n()) # Finding number of records per city
+```
+
+```{r}
+#| echo: false
+knitr::kable(carolina_trees_records, caption = "Number of Records per City (NC and SC)")
+```
+
+## Genera
+
+```{r}
+#| include: false
+carolina_trees_genus <- carolina_trees %>%
+  mutate(
+    genus = str_extract(ScientificName, "^[:alpha:]+") #^ is to match the start, [:alpha:] is for matching all alphabetic characters, and + is for one or more characters
+)
+
+genus_crowns <- carolina_trees_genus %>%
+  group_by(genus) %>% # Grouping by genus
+  summarize(average_crown = mean(AvgCdia..m., na.RM = T)) %>% # Calculating average for each genus
+  arrange(desc(average_crown)) # Arranging by highest to lowest
+```
+
+While many people only consider some of the most common tree types, like oak or pine, there are a wide variety. In order to maximize shade through leaf coverage, we want to figure out trees have the largest crowns. We can do so by looking at a tree's genus, as trees within a genus are related. Combining their diameters together and taking the average, we see that the genus of trees that has the largest average crown diameter (in meters) within North and South Carolina is the Quercus at `r round(genus_crowns[1, 2], 2)` meters.
+
+```{r}
+#| echo: false
+knitr::kable(genus_crowns[1:5, ], caption = "Top 5 Genera by Average Crown Size")
+```
+
+## Species
+
+Within a genus, there can be multiple different species. For example, Quercus is the genus for oak trees, but there could be Quercus alba, a white oak, or Quercus robur, an English oak.
+
+```{r}
+#| include: false
+trees_genus_species <- trees_states %>%
+  mutate(
+    genus = str_extract(ScientificName, "^[:alpha:]+"), #^ is to match the start, [:alpha:] is for matching all alphabetic characters, and + is for one or more characters
+    ScientificName = str_replace(ScientificName, " x ", " "), # First, I am taking out the hybrid x and replacing it with a regular space to match the format of every other name
+    species = str_extract(ScientificName, " [a-z]+"), # Now, I am extracting the species by matching where there is a space followed by lowercase letters for one or more characters. This accounts for plants with additional information after the specicies because str_extract selects the FIRST match, which would be the species and not the additional info
+    species = str_remove(species, " ") #Finally, I am removing the space we matched to clean up the name
+)
+```
+
+In the entire dataset, there are `r length(unique(trees_genus_species$species))` different species recorded. However, we want to see how many different species there are within each genus. In all, the number of unique species a genus has ranges from 1 to 15, and the genera with the highest number of different species are:
+
+```{r}
+#| include: false
+species_per_genus <- trees_genus_species %>%
+  group_by(genus) %>% # Grouping by genus
+  summarize(number_species = length(unique(species))) %>% # Finding the number of unique species within the genus groups
+  arrange(desc(number_species)) # Arranged highest to lowest
+```
+
+```{r}
+#| echo: false
+knitr::kable(species_per_genus[1:5, ], caption = "Top 5 Genera by Number of Different Species")
+```
+
+## Tree Genera for Shade
+
+Just as we grow as we age, trees do too. Therefore, we'd expect that older trees generally have larger crowns. In NC and SC, we found that the Quercus genus had the largest average crown diameter, but when we look at the average age of each genus, we see that the Quercus genus also has the highest average age (about 35 years old). Hence, Quercus trees may only be the largest in crown size in our dataset because the ones recorded tend to be older. Based on records in the Carolinas specifically, the average age of the genera is as young as 12 years old and as old as 35.
+
+When considering using trees for shade, crown diameter is important, but we also want to be able to plant the tree and not wait decades for it to be large enough.
+
+```{r}
+#| include: false
+genus_age_crown_all <- trees_genus_species %>%
+  group_by(genus) %>% # Grouping by genus
+  summarize(average_crown = mean(AvgCdia..m., na.RM = T),
+            average_age = mean(Age, na.RM = T)) %>% # Calculating average size and agefor each genus
+  arrange(desc(average_crown)) # Arranging by highest to lowest
+```
+
+```{r}
+#| include: false
+genus_age_crown_carolina <- carolina_trees_genus %>%
+  group_by(genus) %>% # Grouping by genus
+  summarize(average_crown = mean(AvgCdia..m., na.RM = T),
+            average_age = mean(Age, na.RM = T)) %>% # Calculating average size and agefor each genus
+  arrange(desc(average_crown)) # Arranging by highest to lowest
+```
+
+```{r}
+#| echo: false
+ggplot(genus_age_crown_carolina, aes(x = average_age, y = average_crown)) +
+  geom_point() +
+  theme_minimal()
+```
+
+By comparing average age and average crown diameter among trees in North and South Carolina, we confirm that there is a positive association in general (average crown diameter tends to increase as average age increases). We are most interested in getting the most out of average crown size from average age. To determine this value, we can create a crown-per-age metric, dividing average crown by average age. This essentially tells us average crown size per one year of average age. Currently, our data varies in the age of trees recorded, so by looking at crown-per-age, we can now actually compare each genus:
+
+```{r}
+#| include: false
+size_per_age <- genus_age_crown_carolina %>%
+  mutate(crown_per_age = average_crown / average_age) %>% # Creating a new variable that calculates the genera's average crown size per average age
+  arrange(desc(crown_per_age))
+```
+
+```{r}
+#| echo: false
+knitr::kable(size_per_age[1:10, ], caption = "Top 10 Genera by Crown-per-Age")
+```
+
+Based on these findings, I would recommend the Ulmus genus for trees that produce large crowns quickly, as it has the highest crown-per-age ratio. Although its average crown is smaller than the Quercus, you do not have to wait as long for it to gain size; the average age of the Quercus genus is twice that of the Ulmus genus.
